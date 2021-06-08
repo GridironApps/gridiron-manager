@@ -1,0 +1,26 @@
+{
+  "name": "gridiron-manager",
+  "version": "0.0.20210607",
+  "description": "online american football simulation game",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GridironApps/gridiron-manager.git"
+  },
+  "keywords": [
+    "online",
+    "american",
+    "football",
+    "simulation",
+    "game"
+  ],
+  "author": "Gridiron Apps <gridiron.manager.game@gmail.com> (http://GridironManager.com)",
+  "license": "GPL-3.0",
+  "bugs": {
+    "url": "https://github.com/GridironApps/gridiron-manager/issues"
+  },
+  "homepage": "https://github.com/GridironApps/gridiron-manager#readme"
+}
