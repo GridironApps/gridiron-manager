@@ -4,7 +4,8 @@
   "description": "online american football simulation game",
   "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node "
   },
   "repository": {
     "type": "git",
@@ -25,8 +26,5 @@
   "homepage": "https://github.com/GridironApps/gridiron-manager#readme",
   "engines": {
     "node": "14.x"
-  },
-  "dependencies": {
-    "express": "^4.17.1"
   }
 }
