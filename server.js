@@ -2,7 +2,6 @@
 const express = require('express');
 const app = express();
 const port = process.env.PORT || 80;
-const api = require('./api.js');
 
 //start basic route logging in the terminal
 const morgan = require('morgan');
@@ -16,6 +15,7 @@ app.get('/', (req, res) => {
 });
 
 //use api to get and set data
+const api = require('./api.js');
 app.use('/api', api);
 
 //start the server
