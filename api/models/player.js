@@ -2,9 +2,15 @@ const mongoose = require('mongoose');
 
 let player_schema = mongoose.Schema({
     _id: mongoose.Schema.Types.ObjectId,
-    name: String,
+    name: {
+        type: String,
+        required: true
+    },
     position: String,
-    age: Number
+    age: {
+        type: Number,
+        required: true
+    }
 });
 
 module.exports = mongoose.model('Player', player_schema);

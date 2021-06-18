@@ -6,10 +6,31 @@ const Player = require('../models/player.js');
 
 router.get('/', (req, res, next) => {
     Player.find()
+        .select('_id name position age')
         .exec()
         .then(docs => {
             console.log(docs);
-            res.status(200).json(docs);
+            res.status(200).json({
+                message: 'Players retrieved successfully',
+                count: docs.length,
+                players: docs.map(doc => {
+                    return {
+                        _id: doc.id,
+                        name: doc.name,
+                        position: doc.position,
+                        age: doc.age,
+                        links: {
+                            view_player: "GET http://" + req.headers.host + "/api/players/" + doc.id,
+                            update_player: "PATCH http://" + req.headers.host + "/api/players/" + doc.id, //update this to add possible fields?
+                            delete_player: "DELETE http://" + req.headers.host + "/api/players/" + doc.id,
+                        }
+                    };
+                }),
+                links: {
+                    self: "GET http://" + req.headers.host + "/api/players/",
+                    create_player: "POST http://" + req.headers.host + "/api/players/"
+                }
+            });
         })
         .catch(err => {
             console.log(err);
@@ -34,8 +55,14 @@ router.post('/', (req, res, next) => {
         .then(result => {
             console.log(result);
             res.status(201).json({
-                message: 'Handling POST requests to /players',
-                created_player: result
+                message: 'Player created successfully',
+                created_player: result,
+                links: {
+                    self: "POST http://" + req.headers.host + "/api/players/",
+                    view_player: "GET http://" + req.headers.host + "/api/players/" + result.id,
+                    update_player: "PATCH http://" + req.headers.host + "/api/players/" + result.id, //update this to add possible fields?
+                    delete_player: "DELETE http://" + req.headers.host + "/api/players/" + result.id,
+                }
             });
         })
         .catch(err => {
@@ -48,29 +75,33 @@ router.post('/', (req, res, next) => {
 
 router.get('/:player_id', (req, res, next) => {
     const player_id = req.params.player_id;
-    
+
     Player.findById(player_id)
         .exec()
         .then(doc => {
             console.log(doc);
-            if(doc){
-            res.status(200).json({
-                message: 'Handling GET requests to /players/:player_id',
-                player_id: player_id,
-                doc: doc
-            });
-        }else{
-            res.status(404).json({
-                message: 'Player not found for provided ID'
-            });
-        }
+            if (doc) {
+                res.status(200).json({
+                    message: 'Player retrieved successfully',
+                    player: doc,
+                    links: {
+                        self: "GET http://" + req.headers.host + "/api/players/" + doc.id,
+                        update_player: "PATCH http://" + req.headers.host + "/api/players/" + doc.id, //update this to add possible fields?
+                        delete_player: "DELETE http://" + req.headers.host + "/api/players/" + doc.id,
+                    }
+                });
+            } else {
+                res.status(404).json({
+                    message: 'Player not found for provided ID'
+                });
+            }
         })
         .catch(err => {
             console.log(err);
             res.status(500).json({
                 error: err
             });
-        });    
+        });
 });
 
 router.patch('/:player_id', (req, res, next) => {
@@ -79,17 +110,24 @@ router.patch('/:player_id', (req, res, next) => {
     //try to update the player in the database
     Player
         .updateOne(
-            {_id: player_id},
-            { $set: req.body}
+            { _id: player_id },
+            { $set: req.body }
         )
         .exec()
         .then(result => {
             console.log(result);
-            res.status(200).json(result);
+            res.status(200).json({
+                message: 'Player updated successfully', //TODO show updated player?
+                links: {
+                    self: "PATCH http://" + req.headers.host + "/api/players/" + player_id,
+                    view_player: "GET http://" + req.headers.host + "/api/players/" + player_id,
+                    delete_player: "DELETE http://" + req.headers.host + "/api/players/" + player_id,
+                }
+            });
         })
         .catch(err => {
             console.log(err);
-            res.status(500).json({error: err});
+            res.status(500).json({ error: err });
         });
 });
 
@@ -99,7 +137,14 @@ router.delete('/:player_id', (req, res, next) => {
     Player.remove({ _id: player_id })
         .exec()
         .then(result => {
-            res.status(200).json(result);
+            res.status(200).json({
+                message: "Player deleted successfully",
+                links: {
+                    self: "DELETE http://" + req.headers.host + "/api/players/" + player_id,
+                    view_all_players: "GET http://" + req.headers.host + "/api/players/",
+                    create_player: "POST http://" + req.headers.host + "/api/players/"
+                }
+            });
         })
         .catch(err => {
             console.log(err);
