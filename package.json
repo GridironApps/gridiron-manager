@@ -4,7 +4,7 @@
   "description": "online american football simulation game",
   "main": "server.js",
   "scripts": {
-    "test": "nodemon server.js",
+    "test": "nodemon -r dotenv/config server.js" ,
     "start": "node server.js"
   },
   "repository": {
@@ -33,6 +33,7 @@
     "morgan": "^1.10.0"
   },
   "devDependencies": {
+    "dotenv": "^10.0.0",
     "nodemon": "^2.0.7"
   }
 }
