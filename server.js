@@ -1,13 +1,16 @@
 const express = require('express');
 const app = express();
-const PORT = process.env.PORT || 80;
+const port = process.env.PORT || 80;
+const api = require('./api.js');
 
 app.get('/', (req, res) => {
-  res.send('Hello World!')
+  res.status(200).json({
+    message: "Welcome to the future home of the Gridiron Manager game."
+  });
 });
 
-var server = app.listen(PORT, function() {
-    var host = server.address().address;
-    var port = server.address().port;
-    console.log("server is listening at http://%s:%s", host, port);
+app.use('/api', api);
+
+app.listen(port, function() {
+    console.log("server is running");
 });

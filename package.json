@@ -1,6 +1,6 @@
 {
   "name": "gridiron-manager",
-  "version": "0.0.20210607",
+  "version": "0.0.20210618",
   "description": "online american football simulation game",
   "main": "server.js",
   "scripts": {
