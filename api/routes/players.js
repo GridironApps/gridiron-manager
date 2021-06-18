@@ -1,5 +1,5 @@
 const express = require('express');
-const router = express.Router();
+let router = express.Router();
 
 router.get('/', (req, res, next) => {
     res.status(200).json({
@@ -7,9 +7,14 @@ router.get('/', (req, res, next) => {
     });
 });
 
-router.post('/', (req, res, next) => {
+router.post('/', (req, res, next) => {    
+    let player = {
+        name: req.body.name,
+        position: req.body.position
+    };
     res.status(201).json({
-        message: 'Handling POST requests to /players'
+        message: 'Handling POST requests to /players',
+        created_player: player
     });
 });
 

@@ -1,5 +1,5 @@
 const express = require('express');
-const router = express.Router();
+let router = express.Router();
 
 router.get('/', (req, res, next) => {
     res.status(200).json({
@@ -8,8 +8,12 @@ router.get('/', (req, res, next) => {
 });
 
 router.post('/', (req, res, next) => {
+    let user = {
+        name: req.body.name
+    };
     res.status(201).json({
-        message: 'Handling POST requests to /users'
+        message: 'Handling POST requests to /users',
+        created_user: user
     });
 });
 
