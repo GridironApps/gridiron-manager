@@ -24,6 +24,24 @@ app.use((req, res, next) => {
     next();
 });
 
+//connect to the database
+const mongoose = require('mongoose');
+mongoose.connect(
+    'mongodb+srv://' + 
+        process.env.DB_USER + 
+        ':' + 
+        process.env.DB_PASS + 
+        '@' +
+        process.env.DB_HOST + 
+        '/' +
+        process.env.DB_NAME + 
+        '?retryWrites=true&w=majority',
+        { 
+            useNewUrlParser: true, 
+            useUnifiedTopology: true 
+        }
+);
+
 //handle api requests for player data
 const playerRoutes = require('./api/routes/players.js');
 app.use('/players', playerRoutes);
