@@ -6,7 +6,6 @@ const Player = require('../models/player.js');
 
 router.get('/', (req, res, next) => {
     Player.find()
-        .select('_id name position age')
         .exec()
         .then(docs => {
             console.log(docs);
@@ -18,7 +17,12 @@ router.get('/', (req, res, next) => {
                         _id: doc.id,
                         name: doc.name,
                         position: doc.position,
+                        college: doc.college,
+                        high_school: doc.high_school,
                         age: doc.age,
+                        height: doc.height,
+                        weight: doc.weight,
+                        speed: doc.speed,
                         links: {
                             view_player: "GET http://" + req.headers.host + "/api/players/" + doc.id,
                             update_player: "PATCH http://" + req.headers.host + "/api/players/" + doc.id, //update this to add possible fields?
@@ -46,7 +50,12 @@ router.post('/', (req, res, next) => {
         _id: new mongoose.Types.ObjectId(),
         name: req.body.name,
         position: req.body.position,
-        age: req.body.age
+        age: req.body.age,
+        college: req.body.college,
+        high_school: req.body.high_school,
+        height: req.body.height,
+        weight: req.body.weight,
+        speed: req.body.speed
     });
 
     //try to save the new player to the database

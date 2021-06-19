@@ -6,10 +6,39 @@ let player_schema = mongoose.Schema({
         type: String,
         required: true
     },
-    position: String,
+    high_school: {
+        type: String
+    },
+    college: {
+        type: String
+    },
+    position: {
+        type: String,
+        required: true
+    },
     age: {
         type: Number,
-        required: true
+        required: true,
+        min: 21,
+        max: 41 
+    },
+     height: {
+         type: Number, //inches
+         required: true,
+         min: 60,
+         max: 84
+    },
+    weight: {
+        type: Number, //pounds
+        required: true,
+        min: 150,
+        max: 450
+    },
+    speed: {
+        type: Number,
+        required: true,
+        min: 0,
+        max: 99
     }
 });
 
