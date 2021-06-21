@@ -12,6 +12,10 @@ let player_schema = mongoose.Schema({
     college: {
         type: String
     },
+    current_team_id : {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Team'
+    },
     position: {
         type: String,
         required: true

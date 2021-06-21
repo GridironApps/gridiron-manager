@@ -143,7 +143,8 @@ router.patch('/:player_id', (req, res, next) => {
 router.delete('/:player_id', (req, res, next) => {
     const player_id = req.params.player_id;
 
-    Player.remove({ _id: player_id })
+    Player
+        .deleteOne({ _id: player_id })
         .exec()
         .then(result => {
             res.status(200).json({
