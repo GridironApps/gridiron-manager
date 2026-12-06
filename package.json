@@ -4,7 +4,7 @@
   "description": "online american football simulation game",
   "main": "server.js",
   "scripts": {
-    "test": "nodemon -r dotenv/config server.js" ,
+    "test": "nodemon -r dotenv/config server.js",
     "start": "node server.js"
   },
   "repository": {
@@ -28,7 +28,9 @@
     "node": "14.x"
   },
   "dependencies": {
+    "bcrypt": "^5.0.1",
     "express": "^4.17.1",
+    "jsonwebtoken": "^8.5.1",
     "mongoose": "^5.12.14",
     "morgan": "^1.10.0"
   },
