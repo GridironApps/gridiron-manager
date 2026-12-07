@@ -1,0 +1,25 @@
+# Dependencies (not needed for vanilla JS, but good practice)
+node_modules/
+
+# Environment files (store in Cloudflare Pages dashboard instead)
+.env
+.env.local
+.env.*.local
+
+# IDE specific files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Build artifacts (if we add a build step later)
+dist/
+build/
+
+# Logs
+logs/
+*.log
