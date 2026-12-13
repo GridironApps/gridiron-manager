@@ -7,17 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [Unreleased]
+## Versioning Schema
 
-### Added
-- Landing page with vintage Techmo Bowl-inspired styling
-- Custom domain: www.gridironmanager.com
-- Social media links (GitHub, Discord, Bluesky)
-- Point spec player system design (DnD/Warhammer style)
-- Single play simulation engine architecture
+This project follows [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`
 
----
+| Part | Bump when |
+|------|-----------|
+| **MAJOR** | Breaking changes — save-file format, major gameplay overhaul |
+| **MINOR** | New features (e.g., new play types, roster management) — backward-compatible |
+| **PATCH** | Bug fixes and small improvements |
 
-## [0.1.0] - 2026-12-XX (TBD)
+Each release is tagged with a version number, and notable changes are grouped under that release with `Added`, `Changed`, `Fixed` categories per [Keep a Changelog](https://keepachangelog.com/).
 
-### Added
+<!-- Changelog entries start once game components go live for users. -->
