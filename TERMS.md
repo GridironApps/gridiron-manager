@@ -1,6 +1,6 @@
 # 📜 Terms of Service
 
-**Last Updated**: December 7, 2026
+**Last Updated**: December 13, 2026
 
 ## Acceptance of Terms
 
@@ -16,6 +16,16 @@ Gridiron Manager is a football team management simulation game available as:
 
 The Game includes roster management, player development systems, and strategic gameplay features.
 
+The current version is a free-to-play single-player experience that runs entirely in your browser. Online multiplayer features are planned for a later phase; when they launch, this section will be updated to describe them.
+
+### Disclaimers and Assumption of Risk
+
+The Game is provided "AS IS" and with all faults, without warranties of any kind, express or implied, including but not limited to fitness for a particular purpose or non-infringement. We do not guarantee that the service will be error-free or uninterrupted.
+
+Your game progress is stored locally in your own browser (localStorage) and may be lost if you clear your storage, change devices, or uninstall the browser. You are solely responsible for your own save data.
+
+Because the Game is provided free of charge, there are no payments to refund.
+
 ---
 
 ## 2. Account Requirements
@@ -28,6 +38,7 @@ When we add authentication:
 - You must be at least 13 years old to create an account
 - You are responsible for maintaining the security of your account credentials
 - You must provide accurate and complete information during registration
+- When we introduce accounts and online social features, we will implement age verification or parental consent mechanisms as needed
 
 ---
 
@@ -40,6 +51,10 @@ By using Gridiron Manager, you agree not to:
 - Transmit any malicious code, viruses, or worms
 - Harass, abuse, or harm another user
 - Use automated bots or scripts to interact with the Game (unless explicitly allowed)
+- Cheat, exploit bugs, or gain unfair advantages in ways that undermine fair play
+- Violate any applicable community guidelines
+
+When multiplayer features and online communication launch, these rules will also apply to in-game chats, messages, and associated community platforms like Discord. We reserve the right to suspend your access for violating these Terms.
 
 ---
 
@@ -85,7 +100,7 @@ To the maximum extent permitted by law, Gridiron Apps shall not be liable for:
 - Business interruption
 - Claims by third parties
 
-Our total liability to you for any claims arising out of or relating to this service will not exceed the amount you have paid us for the service.
+Our total liability to you for any claims arising out of or relating to this service will not exceed the amount you have paid us for the service. Since the Game is currently provided free of charge, this amount is $0.
 
 ---
 
@@ -126,7 +141,7 @@ If you have a dispute with us, please first contact us via Discord or email. If 
 ## 13. Contact Information
 
 For questions about these Terms of Service, please contact us:
-- **Email**: [your-email@example.com] (to be updated)
+- **Email**: gridiron.manager.game@gmail.com
 - **Discord**: https://discord.com/invite/KyXMFfnUn6
 
 ---
