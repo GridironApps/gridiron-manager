@@ -23,3 +23,5 @@ build/
 # Logs
 logs/
 *.log
+
+Agent.md
