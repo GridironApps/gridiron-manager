@@ -1,186 +1,115 @@
-# Gridiron Manager MVP - Solo Player Static Page
+# Gridiron Manager MVP — Solo Player Static Page
 
-## 🏈 Project Overview
+A browser-based, tabletop-inspired American football management and playcalling simulator. Built with zero build tools so it stays fast, lightweight, and easy for contributors to jump into.
 
-This is the **Minimum Viable Product (MVP)** for Gridiron Manager — a football team management simulation game focused on strategic decision-making and roster progression.
+🌐 **Live Site:** [www.gridironmanager.com](https://www.gridironmanager.com)  
+📜 **License:** GPL-3.0  
+💬 **Community:** [Discord](https://discord.com/invite/KyXMFfnUn6)
 
-**Current Status**: ✅ Placeholder "Coming Soon" page deployed with custom domain working! Core gameplay features in development.
+---
+
+## 🧭 Design Philosophy
+
+1. **Start small:** Validate core playcalling and simulation mechanics before adding season-level complexity.
+2. **Iterate fast:** Focus on a single-player loop first to gather quick gameplay feedback.
+3. **Community first:** Keep the codebase approachable using vanilla web technologies—no heavy frameworks or build steps.
+4. **Free-tier friendly:** Run statically on Cloudflare Pages until player scale justifies backend infrastructure.
+
+---
+
+## 🏗️ Architecture & Design Decisions
+
+| Layer | Approach |
+| :--- | :--- |
+| **Frontend** | Vanilla HTML, CSS (Grid/Flexbox), and ES6 JavaScript |
+| **Hosting & DNS** | Cloudflare Pages (Porkbun domain registration, Cloudflare DNS) |
+| **Player System** | Point-allocation spec system (inspired by D&D and Warhammer) |
+| **Sim Engine** | Weighted dice-roll probabilities driven by player point specs |
+| **Playcalling** | Manual selection in Phase I; automated AI/auto-logic in later phases |
+| **Data & Auth** | Browser `localStorage` for MVP → Supabase (DB + Auth) in Phase II / 2.5 (once `localStorage` MVP is validated) |
+
+---
+
+## 🗺️ Roadmap Overview
+
+| Phase | Focus | Status |
+| :--- | :--- | :--- |
+| **Phase I** | Static Site Single-Player Mode (Play & Game Simulators) | 🚧 In Progress |
+| **Phase II** | Season-Long Roster Management, Simulation & Supabase Backend (Phase II / 2.5) | ⏳ Planned |
+| **Phase III** | Cloud Sync, Multiplayer & Social Features | 🔮 Future |
 
 ---
 
 ## 📁 Project Structure
 
-```
+```text
 solo-player-static-page-mvp/
 ├── index.html          ← Main entry point (placeholder "Coming Soon" page)
 ├── styles/
 │   └── main.css        ← Styling for the placeholder page
-├── scripts/             ← Game logic will go here later
-├── assets/              ← Images, icons, etc.
-├── README.md           ← This file
-├── TODO.md             ← Task list and important notes
+├── scripts/            ← Game logic (planned, currently empty)
+├── assets/             ← Images, icons, and media (currently empty)
+├── README.md           ← Project documentation
 ├── ROADMAP.md          ← Detailed development roadmap
+├── TODO.md             ← Active sprint checklist
+├── AGENTS.md           ← Startup guide for AI agents
+├── CHANGELOG.md        ← Release and change history
+├── PRIVACY.md          ← Privacy policy
+├── TERMS.md            ← Terms of use
+├── LICENSE             ← GPL-3.0 license text
 └── .gitignore          ← Git ignore rules
 ```
 
----
-
-## 🛠️ Tech Stack (Finalized)
-
-- **Frontend**: Vanilla HTML + CSS (Grid/Flexbox) + ES6 JavaScript
-- **Hosting**: Cloudflare Pages (free tier, unlimited bandwidth)
-- **State Persistence**: localStorage for MVP testing → Backend later
-
----
-
-## 🎮 Development Philosophy
-
-- **Start small**: Validate core mechanics before adding complexity
-- **Iterate fast**: Single-player mode for quick feedback loops
-- **Community first**: Easy-to-contribute codebase (vanilla JS, no build tools initially)
-- **Free tier friendly**: Stay within Cloudflare Pages free limits until 100 users milestone
+### Key Documentation
+- [ROADMAP.md](ROADMAP.md) — Phase-by-phase development roadmap
+- [AGENTS.md](AGENTS.md) — Startup guide and rules for AI coding agents
+- [TODO.md](TODO.md) — Active Phase I sprint checklist
+- [CHANGELOG.md](CHANGELOG.md) — Change history
+- [PRIVACY.md](PRIVACY.md) & [TERMS.md](TERMS.md) — Legal and policy docs
+- [LICENSE](LICENSE) — GNU GPL-3.0 license
 
 ---
 
-## 📊 Success Metrics
+## 🎯 How to Contribute
 
-- **100 users/year** = Huge success for MVP validation
-- Newsletter signups indicate interest level
-- Social media engagement shows community building progress
+### Quick Start
 
----
-
-## 🗓️ Development Roadmap & Monthly Goals
-
-### December 2026 - Static Site Single-Player Mode
-
-#### Week 1 (Dec 7-13): Play Simulator MVP
-**Goal**: Build core play simulation with point spec roster system
-- [x] Landing page with vintage styling ✅ **DONE**
-- [ ] Roster management UI with localStorage persistence
-- [ ] Point spec player system (DnD/Warhammer style)
-- [ ] Single play simulation vs CPU defense
-- [ ] Dice-roll engine with weighted probabilities
-
-#### Week 2 (Dec 14-20): Game Simulator
-**Goal**: Full game progression with live playcalling
-- [ ] Quarter-by-quarter game flow
-- [ ] Live score updates after each play
-- [ ] Complete game score sheet at end
-- [ ] Auto-save to localStorage between games
-
-#### Week 3 (Dec 21-27): Season Simulator
-**Goal**: Full season mode with auto-play calling logic
-- [ ] Play-calling logic system for auto-execution
-- [ ] Option to step into live playcalling
-- [ ] Madden-style game simulation or manual control
-- [ ] 16-game season + standings table
-
-#### Week 4 (Dec 28 - Jan 3): Player Pool & Roster Management
-**Goal**: Free agency and roster transactions
-- [ ] Free agency player pool database
-- [ ] Cut/sign mechanics for existing players
-- [ ] No trades with CPU yet (Phase II feature)
-- [ ] Roster transaction history
-
----
-
-### January 2027 - Phase I Completion & Polish
-
-#### Week 1 (Jan 4-10): Bug Fixes & Optimization
-**Goal**: Stabilize MVP before public launch
-- [ ] Fix critical bugs and edge cases
-- [ ] Optimize localStorage performance
-- [ ] Mobile responsiveness testing
-- [ ] Performance profiling and fixes
-
-#### Week 2 (Jan 11-17): Community Feedback Integration
-**Goal**: Implement user-requested improvements
-- [ ] Review Discord/Bluesky feedback
-- [ ] Prioritize top community requests
-- [ ] Quick iteration on high-priority features
-- [ ] Beta testing with early adopters
-
-#### Week 3 (Jan 18-24): Pre-Launch Preparation
-**Goal**: Prepare for public launch
-- [ ] Final polish and UI/UX improvements
-- [ ] Documentation completion
-- [ ] Social media campaign preparation
-- [ ] Newsletter signup integration planning
-
----
-
-### February 2027 - Phase II: Multiplayer & Backend (Subject to Change)
-
-#### Week 1-4 (Feb 1-28): Backend Integration
-**Goal**: Add Supabase backend for data persistence
-- [ ] User authentication system
-- [ ] Cloud-based roster state sync
-- [ ] Discord integration + internal messaging
-- [ ] Trade mechanics with CPU/other players
-
----
-
-## 🎯 MVP Validation Criteria (End of December)
-
-Before moving to Phase II, we need:
-- [ ] 10+ active users testing MVP features
-- [ ] Positive feedback on point spec system
-- [ ] Core sim engine feels "fun" and strategic
-- [ ] localStorage persistence working reliably
-- [ ] No critical bugs or performance issues
-
----
-
-## 🎨 Design Decisions Finalized
-
-| Element | Decision |
-|---------|----------|
-| **Player System** | Point spec system (DnD/Warhammer style) |
-| **Simulation** | Dice-roll with weighted probabilities using point specs |
-| **Playcalling** | Manual selection first, auto-logic later |
-| **Roster State** | localStorage → Supabase backend in Phase II |
-| **Multiplayer** | Phase II only (subject to change based on MVP results) |
-
----
-
-## 🎯 Getting Started
-
-### Prerequisites
-- Git installed on your machine
-- Code editor (VSCode recommended)
-- Basic HTML/CSS/JavaScript knowledge helpful but not required
-
-### Setup Instructions
-
-1. **Clone the repository**:
+1. **Fork the repository** on GitHub (`https://github.com/YOUR_USERNAME/gridiron-manager`).
+2. **Clone your fork and switch to the MVP branch:**
    ```bash
-   git clone https://github.com/GridironApps/gridiron-manager.git
+   git clone https://github.com/YOUR_USERNAME/gridiron-manager.git
    cd gridiron-manager
-   ```
-
-2. **Checkout the MVP branch** (if you're starting fresh):
-   ```bash
    git checkout solo-player-static-page-mvp
    ```
-
-3. **Open in your code editor**:
-   - Open `index.html` to test locally
-   - No build step required — just edit and push!
-
-4. **Make changes** — Edit any file directly (HTML, CSS, or JS)
-
-5. **Push to deploy**:
+3. **Make and test your changes:** Edit files in your editor and open `index.html` directly in a browser—no build step required. (Note: once `scripts/` uses ES modules via `<script type="module">`, use a local static server such as `python -m http.server` or VS Code Live Server to avoid `file://` CORS restrictions.)
+4. **Commit and push to your fork:**
    ```bash
    git add .
-   git commit -m "Your commit message"
+   git commit -m "Description of your changes"
    git push origin solo-player-static-page-mvp
    ```
+5. **Open a Pull Request** against `solo-player-static-page-mvp` with a clear summary of your changes.
 
-6. **View your site** at https://www.gridironmanager.com
+### Code Style Guidelines
+
+- **Vanilla stack only:** Stick to plain HTML, CSS, and ES6+ JavaScript. NO frameworks.
+- **Modern layout & markup:** Use semantic HTML and CSS Grid or Flexbox rather than floats.
+- **Readable comments:** Document non-obvious logic, especially inside `scripts/`.
+
+### Where Help Is Needed
+
+- Bug fixes (typos, broken links, layout/styling issues)
+- Features aligned with the roadmap
+- Performance and accessibility improvements
+- Documentation updates
+
+### Important Notes
+
+- ⚠️ **Target the `solo-player-static-page-mvp` branch:** Do not modify `main`, which holds legacy API endpoint code.
+- 📜 **GPL-3.0 contributions:** Code submitted to this repository is released under the **GPL-3.0** license, keeping improvements open-source and preventing closed commercial clones.
 
 ---
 
 ## 📜 License
 
-This project is licensed under **GPL-3.0** — feel free to contribute!
+Licensed under **GPL-3.0**. Contributions from the open-source football simulation community are welcome.
