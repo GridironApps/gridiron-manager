@@ -48,8 +48,9 @@ When we add the Supabase backend later, these go in server config:
 *Note: This MVP uses plain HTML/CSS/JS with no build step (no Vite/Node). The frontend is served via Cloudflare Pages.*
 
 ## Branch & Git
-- Branch: `solo-player-static-page-mvp`
-- Remote: `origin` → `https://github.com/GridironApps/gridiron-manager.git`
+- **Branch**: `solo-player-static-page-mvp`
+- **Remote**: `origin` → `https://github.com/GridironApps/gridiron-manager.git`
+- Only the project manager (user) is authorized to push commits. All other agents should work locally and run `git push origin solo-player-static-page-mvp` when ready.
 - 0 commits behind/over, working tree clean.
 
 ---
