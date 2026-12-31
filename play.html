@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gridiron Manager — Playable Single Game</title>
+  <style>
+    :root {
+      --bg: #F4EAE6;
+      --panel: #FFFDFB;
+      --border: #4A3A28;
+      --text: #4A3A28;
+      --muted: #7A6753;
+      --accent: #3B5249;
+      --mustard: #E58D2E;
+      --danger: #B33A3A;
+      --home: #3B5249;
+      --away: #B85C1C;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 20px; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+    .container { max-width: 1020px; margin: 0 auto; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; flex-wrap: wrap; }
+    h1 { margin: 0; font-size: 1.5rem; color: var(--accent); }
+    .back-link { color: var(--text); text-decoration: none; font-weight: 700; font-size: 0.9rem; border: 2px solid var(--border); padding: 6px 12px; border-radius: 4px; background: var(--panel); box-shadow: 2px 2px 0 var(--border); }
+    .back-link:hover { background: var(--mustard); color: #FFFDFB; }
+    .panel { background: var(--panel); border: 2px solid var(--border); border-radius: 6px; padding: 14px 16px; margin-bottom: 14px; box-shadow: 3px 3px 0 var(--border); }
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    button { padding: 8px 14px; border-radius: 4px; border: 2px solid var(--border); background: var(--accent); color: #F4EAE6; font-weight: 700; cursor: pointer; font-size: 0.9rem; box-shadow: 2px 2px 0 var(--border); }
+    button:hover:not(:disabled) { filter: brightness(1.08); }
+    button.secondary { background: var(--bg); color: var(--text); }
+    button.play-btn { background: #3B5249; color: #F4EAE6; }
+    button.def-btn { background: #4A3A28; color: #F4EAE6; }
+    button.st-btn { background: var(--mustard); color: #4A3A28; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .budget-bar { flex: 1; min-width: 200px; height: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .budget-fill { height: 100%; background: var(--accent); transition: width 0.15s; }
+    .budget-fill.over { background: var(--danger); }
+    .roster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; margin-top: 12px; }
+    .player-card { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+    .player-card header { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 4px; font-weight: 700; }
+    .player-card input[type="range"] { width: 100%; accent-color: var(--mustard); }
+    .scoreboard { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; }
+    .score { font-size: 1.9rem; font-weight: 800; }
+    .home { color: var(--home); }
+    .away { color: var(--away); }
+    .field { position: relative; height: 28px; background: #3B5249; border-radius: 6px; border: 2px solid var(--border); margin-top: 10px; overflow: hidden; }
+    .field-ball { position: absolute; top: 50%; width: 12px; height: 12px; background: var(--mustard); border: 1px solid #FFFDFB; border-radius: 50%; transform: translate(-50%, -50%); transition: left 0.25s; }
+    .muted { color: var(--muted); font-size: 0.86rem; }
+    .hidden { display: none; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 7px 9px; border-bottom: 1px solid #DDD0C8; text-align: left; }
+    th { background: var(--accent); color: #F4EAE6; }
+    tr.td-row { background: rgba(229, 141, 46, 0.2); font-weight: 600; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .lineups-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .lineup-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+    .lineup-box h4 { margin: 0 0 8px; font-size: 0.9rem; }
+    .lineup-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 6px; font-size: 0.82rem; }
+    .lineup-item { display: flex; justify-content: space-between; background: var(--panel); padding: 4px 8px; border-radius: 5px; border: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <h1>🏈 Gridiron Manager — Playable Single Game</h1>
+      <a href="./index.html" class="back-link">&larr; Back to Home</a>
+    </div>
+
+    <!-- PRE-GAME ROSTER BUILDER -->
+    <section id="setupView" class="panel">
+      <div class="row" style="justify-content:space-between;">
+        <div>
+          <strong>HOME Roster Builder</strong>
+          <div class="muted">Budget: <span id="ptsUsed">0</span> / <span id="ptsMax">1650</span> pts (11 Off + 11 Def starters, injuries off)</div>
+        </div>
+        <div class="row">
+          <button id="resetRosterBtn" class="secondary">Balanced (75)</button>
+          <button id="randRosterBtn" class="secondary">Randomize</button>
+          <button id="startGameBtn">Start Game</button>
+        </div>
+      </div>
+      <div class="budget-bar" style="margin-top:10px;"><div id="budgetFill" class="budget-fill"></div></div>
+
+      <h3 style="margin:14px 0 6px; font-size:0.95rem;" class="home">Offense (11)</h3>
+      <div id="offGrid" class="roster-grid"></div>
+
+      <h3 style="margin:14px 0 6px; font-size:0.95rem;" class="away">Defense (11)</h3>
+      <div id="defGrid" class="roster-grid"></div>
+    </section>
+
+    <!-- LIVE GAME VIEW -->
+    <section id="gameView" class="hidden">
+      <div class="panel">
+        <div class="scoreboard">
+          <div><span class="home">HOME (YOU)</span> <span id="homeScore" class="score home">0</span></div>
+          <div style="text-align:center;">
+            <div id="gameClock" class="mono" style="font-size:1.15rem; font-weight:700;">Q1 15:00</div>
+            <div id="situation" class="muted mono">1st & 10 @ 25</div>
+          </div>
+          <div><span id="awayScore" class="score away">0</span> <span class="away">AWAY (CPU)</span></div>
+        </div>
+        <div class="field"><div id="fieldBall" class="field-ball" style="left:25%;"></div></div>
+      </div>
+
+      <div id="playCallPanel" class="panel">
+        <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+          <strong id="playCallHeader">Choose Your Offensive Play</strong>
+          <div class="row">
+            <button id="editRosterBtn" class="secondary">Edit Roster</button>
+            <button id="newGameBtn" class="secondary">New Game</button>
+          </div>
+        </div>
+        <div id="playButtons" class="row"></div>
+      </div>
+
+      <div class="panel">
+        <div class="lineups-grid">
+          <div class="lineup-box">
+            <h4 id="leftLineupTitle" class="home">HOME Offense</h4>
+            <div id="leftLineupList" class="lineup-list"></div>
+          </div>
+          <div class="lineup-box">
+            <h4 id="rightLineupTitle" class="away">AWAY Defense</h4>
+            <div id="rightLineupList" class="lineup-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <table>
+          <thead>
+            <tr><th>Qtr</th><th>Clock</th><th>Off</th><th>Sit</th><th>Play</th><th>Score</th></tr>
+          </thead>
+          <tbody id="playLogBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { RNG, createGameState, runPlay } from './scripts/index.js';
+    import { resolveFieldGoal, resolveExtraPoint } from './scripts/special-teams.js';
+    import {
+      OFFENSE_SLOTS, DEFENSE_SLOTS, TEAM_BUDGET,
+      createDefaultRoster, createCpuRoster, chooseCpuOffensePlay, setPlayerOverall, calcRosterPoints,
+      OFFENSE_PLAYS, DEFENSE_PLAYS,
+    } from './scripts/roster.js';
+
+    const SAVE_KEY = 'Gridiron Manager_js_save_v1';
+    const setupView = document.getElementById('setupView');
+    const gameView = document.getElementById('gameView');
+    const offGrid = document.getElementById('offGrid');
+    const defGrid = document.getElementById('defGrid');
+    const ptsUsedEl = document.getElementById('ptsUsed');
+    const ptsMaxEl = document.getElementById('ptsMax');
+    const budgetFill = document.getElementById('budgetFill');
+    const startGameBtn = document.getElementById('startGameBtn');
+    const homeScoreEl = document.getElementById('homeScore');
+    const awayScoreEl = document.getElementById('awayScore');
+    const gameClockEl = document.getElementById('gameClock');
+    const situationEl = document.getElementById('situation');
+    const fieldBall = document.getElementById('fieldBall');
+    const playCallHeader = document.getElementById('playCallHeader');
+    const playButtons = document.getElementById('playButtons');
+    const playLogBody = document.getElementById('playLogBody');
+    const leftLineupTitle = document.getElementById('leftLineupTitle');
+    const leftLineupList = document.getElementById('leftLineupList');
+    const rightLineupTitle = document.getElementById('rightLineupTitle');
+    const rightLineupList = document.getElementById('rightLineupList');
+
+    function renderLineupBox(container, roster, slots) {
+      container.innerHTML = '';
+      for (const slot of slots) {
+        const p = roster[slot.id];
+        const el = document.createElement('div');
+        el.className = 'lineup-item';
+        el.innerHTML = `<span>${slot.label}</span><span class="mono">${p.overall}</span>`;
+        container.appendChild(el);
+      }
+    }
+
+    let homeRoster = createDefaultRoster(75);
+    let awayRoster = createDefaultRoster(75);
+    let awayArchetype = 'Balanced';
+    let awayArchetypeId = 'balanced';
+    let state = null;
+    let rng = new RNG(Date.now());
+
+    function generateCpuRoster() {
+      const cpu = createCpuRoster(null, rng);
+      awayArchetype = cpu.archetype.label;
+      awayArchetypeId = cpu.archetype.id;
+      return cpu.roster;
+    }
+
+    function save() {
+      localStorage.setItem(SAVE_KEY, JSON.stringify({ homeRoster, awayRoster, awayArchetype, awayArchetypeId, state }));
+    }
+
+    function load() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data.homeRoster) homeRoster = data.homeRoster;
+        if (data.awayRoster) awayRoster = data.awayRoster;
+        if (data.awayArchetype) awayArchetype = data.awayArchetype;
+        if (data.awayArchetypeId) awayArchetypeId = data.awayArchetypeId;
+        if (data.state) state = data.state;
+      } catch {}
+    }
+
+    function formatClock(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function updateBudgetUI() {
+      const used = calcRosterPoints(homeRoster);
+      ptsUsedEl.textContent = used;
+      ptsMaxEl.textContent = TEAM_BUDGET;
+      const pct = Math.min(100, (used / TEAM_BUDGET) * 100);
+      budgetFill.style.width = `${pct}%`;
+      budgetFill.classList.toggle('over', used > TEAM_BUDGET);
+      startGameBtn.disabled = used > TEAM_BUDGET;
+    }
+
+    function renderRosterGrid(container, slots) {
+      container.innerHTML = '';
+      for (const slot of slots) {
+        const p = homeRoster[slot.id];
+        const card = document.createElement('div');
+        card.className = 'player-card';
+        card.innerHTML = `
+          <header><span>${slot.label}</span><span class="mono" id="ovr-${slot.id}">${p.overall}</span></header>
+          <input type="range" min="40" max="99" value="${p.overall}" data-id="${slot.id}" />
+        `;
+        card.querySelector('input').addEventListener('input', (e) => {
+          setPlayerOverall(p, Number(e.target.value));
+          document.getElementById(`ovr-${slot.id}`).textContent = p.overall;
+          updateBudgetUI();
+          save();
+        });
+        container.appendChild(card);
+      }
+    }
+
+    function renderAllRosters() {
+      renderRosterGrid(offGrid, OFFENSE_SLOTS);
+      renderRosterGrid(defGrid, DEFENSE_SLOTS);
+      updateBudgetUI();
+    }
+
+    function flipPossession(new_yard_line) {
+      state.possession = state.possession === 'home' ? 'away' : 'home';
+      state.yard_line = Math.max(1, Math.min(99, Math.round(new_yard_line)));
+      state.down = 1;
+      state.distance = Math.min(10, 100 - state.yard_line);
+    }
+
+    function record(play) {
+      state.play_log.unshift({
+        quarter: state.quarter,
+        clock_seconds: Math.max(0, state.clock_seconds),
+        possession: state.possession,
+        down: state.down,
+        distance: state.distance,
+        yard_line: state.yard_line,
+        score: { ...state.score },
+        ...play,
+      });
+    }
+
+    function executeSnap(offCall, defCall) {
+      if (state.quarter > 4) return;
+      const offRoster = state.possession === 'home' ? homeRoster : awayRoster;
+      const defRoster = state.possession === 'home' ? awayRoster : homeRoster;
+
+      if (offCall.id === 'field_goal') {
+        const fg = resolveFieldGoal({ yard_line: state.yard_line, kicker: offRoster.K, quarter: state.quarter, rng });
+        record(fg);
+        state.clock_seconds -= fg.time_elapsed;
+        if (fg.made) {
+          state.score[state.possession] += 3;
+          flipPossession(25);
+        } else {
+          flipPossession(100 - state.yard_line);
+        }
+      } else if (offCall.id === 'punt') {
+        const punt_yards = Math.max(20, Math.round(42 + rng.normal(0, 6)));
+        const spot = Math.min(100, state.yard_line + punt_yards);
+        record({ type: 'punt', description: `Punt for ${punt_yards} yards` });
+        state.clock_seconds -= 6;
+        flipPossession(spot >= 100 ? 20 : 100 - spot);
+      } else {
+        const o_linemen = ['LT', 'LG', 'C', 'RG', 'RT'].map((id) => offRoster[id]);
+        const d_linemen = ['LE', 'DT1', 'DT2', 'RE'].map((id) => defRoster[id]);
+        const d_linebackers = ['MLB', 'OLB'].map((id) => defRoster[id]);
+        const yards_up = offCall.type === 'pass' ? rng.int(offCall.min_yards, offCall.max_yards) : 0;
+
+        // Dynamic target & coverage assignment based on pass depth and coverage
+        const target_pool = yards_up >= 16
+          ? ['WR1', 'WR2', 'WR3']
+          : yards_up >= 7
+            ? ['WR1', 'WR2', 'WR3', 'TE']
+            : ['WR3', 'TE', 'RB', 'WR2'];
+        const target_id = target_pool[rng.int(0, target_pool.length - 1)];
+        const cov_map = {
+          WR1: defCall.coverage === 13 && yards_up >= 16 ? 'FS' : 'CB1',
+          WR2: defCall.coverage === 13 && yards_up >= 16 ? 'SS' : 'CB2',
+          WR3: 'NB',
+          TE: defCall.coverage === 1 ? 'SS' : 'MLB',
+          RB: 'OLB',
+        };
+        const defender_id = cov_map[target_id] ?? 'CB1';
+        const target_player = offRoster[target_id] ?? offRoster.WR1;
+        const defender_player = defRoster[defender_id] ?? defRoster.CB1;
+
+        const play_call = {
+          type: offCall.type,
+          thru_hole: offCall.thru_hole ?? 7,
+          yards_up,
+          pressure_bonus: defCall.pressure_bonus ?? 0,
+          o_linemen,
+          d_linemen,
+          d_linebackers,
+          runner: offRoster.RB,
+          matchup: {
+            qb: offRoster.QB,
+            wr: target_player,
+            cb: defender_player,
+            receiver: target_player,
+            defender: defender_player,
+            wr_symbol: target_id === 'WR1' ? '1' : target_id === 'WR2' ? '2' : target_id === 'RB' ? 'h' : '3',
+            coverage: defCall.coverage,
+            c2_under_or_roamer: defCall.c2_under_or_roamer,
+            c3_type: defCall.c3_type,
+          },
+        };
+
+        // Resolve via existing headless modules using the exact play_call selected
+        const play = runPlay({ ...state, options: { penalties_enabled: false } }, rng, play_call);
+        const matchup_tag = offCall.type === 'pass' ? ` (${target_id} vs ${defender_id})` : '';
+        const label_prefix = `[${offCall.label} vs ${defCall.label}]${matchup_tag} `;
+        record({ ...play, description: label_prefix + (play.description ?? play.type) });
+        state.clock_seconds -= play.time_elapsed;
+
+        const yards = play.yards_gained ?? 0;
+        state.yard_line += yards;
+
+        if (play.turnover) {
+          flipPossession(100 - Math.max(1, Math.min(99, state.yard_line)));
+        } else if (state.yard_line >= 100) {
+          state.score[state.possession] += 6;
+          const xp = resolveExtraPoint({ kicker: offRoster.K, quarter: state.quarter, rng });
+          if (xp.made) state.score[state.possession] += 1;
+          record({ type: 'touchdown', description: `TOUCHDOWN! XP ${xp.made ? 'GOOD' : 'NO GOOD'}` });
+          flipPossession(25);
+        } else if (state.yard_line <= 0) {
+          const def_side = state.possession === 'home' ? 'away' : 'home';
+          state.score[def_side] += 2;
+          record({ type: 'safety', description: 'SAFETY! (+2)' });
+          flipPossession(25);
+        } else if (yards >= state.distance) {
+          state.down = 1;
+          state.distance = Math.min(10, 100 - state.yard_line);
+        } else {
+          state.distance -= yards;
+          state.down += 1;
+          if (state.down > 4) flipPossession(100 - state.yard_line);
+        }
+      }
+
+      if (state.clock_seconds <= 0) {
+        state.quarter += 1;
+        state.clock_seconds = 900;
+        if (state.quarter === 3) flipPossession(25);
+      }
+
+      save();
+      renderGame();
+    }
+
+    function renderGame() {
+      setupView.classList.add('hidden');
+      gameView.classList.remove('hidden');
+
+      homeScoreEl.textContent = state.score.home;
+      awayScoreEl.textContent = state.score.away;
+      gameClockEl.textContent = state.quarter > 4 ? 'FINAL' : `Q${state.quarter} ${formatClock(state.clock_seconds)}`;
+      situationEl.textContent = state.quarter > 4
+        ? 'Game Over'
+        : `${state.possession.toUpperCase()} ball — ${state.down}&${state.distance} @ ${state.yard_line}`;
+
+      const ball_pct = state.possession === 'home' ? state.yard_line : 100 - state.yard_line;
+      fieldBall.style.left = `${Math.max(1, Math.min(99, ball_pct))}%`;
+
+      if (state.possession === 'home') {
+        leftLineupTitle.textContent = 'HOME Offense';
+        rightLineupTitle.textContent = `AWAY Defense (${awayArchetype}, ${calcRosterPoints(awayRoster)} pts)`;
+        renderLineupBox(leftLineupList, homeRoster, OFFENSE_SLOTS);
+        renderLineupBox(rightLineupList, awayRoster, DEFENSE_SLOTS);
+      } else {
+        leftLineupTitle.textContent = 'HOME Defense';
+        rightLineupTitle.textContent = `AWAY Offense (${awayArchetype}, ${calcRosterPoints(awayRoster)} pts)`;
+        renderLineupBox(leftLineupList, homeRoster, DEFENSE_SLOTS);
+        renderLineupBox(rightLineupList, awayRoster, OFFENSE_SLOTS);
+      }
+
+      playButtons.innerHTML = '';
+      if (state.quarter > 4) {
+        playCallHeader.textContent = 'Game Over — Start a new game or tweak your roster!';
+      } else if (state.possession === 'home') {
+        playCallHeader.textContent = 'Your Offense — Call a Play';
+        for (const p of OFFENSE_PLAYS) {
+          const btn = document.createElement('button');
+          btn.className = 'play-btn';
+          btn.textContent = p.label;
+          btn.onclick = () => executeSnap(p, DEFENSE_PLAYS[rng.int(0, DEFENSE_PLAYS.length - 1)]);
+          playButtons.appendChild(btn);
+        }
+        if (state.down === 4) {
+          const fg = document.createElement('button');
+          fg.className = 'st-btn';
+          fg.textContent = `Field Goal (${100 - state.yard_line + 18} yd)`;
+          fg.onclick = () => executeSnap({ id: 'field_goal', label: 'FG' }, DEFENSE_PLAYS[0]);
+          playButtons.appendChild(fg);
+          const punt = document.createElement('button');
+          punt.className = 'st-btn';
+          punt.textContent = 'Punt';
+          punt.onclick = () => executeSnap({ id: 'punt', label: 'Punt' }, DEFENSE_PLAYS[0]);
+          playButtons.appendChild(punt);
+        }
+      } else {
+        playCallHeader.textContent = 'Your Defense — Call Coverage';
+        for (const d of DEFENSE_PLAYS) {
+          const btn = document.createElement('button');
+          btn.className = 'def-btn';
+          btn.textContent = d.label;
+          btn.onclick = () => {
+            const cpu_call = chooseCpuOffensePlay({
+              down: state.down,
+              distance: state.distance,
+              yard_line: state.yard_line,
+              archetype_id: awayArchetypeId,
+              rng,
+            });
+            executeSnap(cpu_call, d);
+          };
+          playButtons.appendChild(btn);
+        }
+      }
+
+      playLogBody.innerHTML = '';
+      for (const play of state.play_log) {
+        const tr = document.createElement('tr');
+        if (play.type === 'touchdown') tr.className = 'td-row';
+        tr.innerHTML = `
+          <td class="mono">Q${play.quarter}</td>
+          <td class="mono">${formatClock(play.clock_seconds)}</td>
+          <td class="${play.possession === 'home' ? 'home' : 'away'}">${play.possession.toUpperCase()}</td>
+          <td class="mono">${play.down}&${play.distance} @ ${play.yard_line}</td>
+          <td>${play.description ?? play.type}</td>
+          <td class="mono">${play.score.home}-${play.score.away}</td>
+        `;
+        playLogBody.appendChild(tr);
+      }
+    }
+
+    document.getElementById('resetRosterBtn').onclick = () => { homeRoster = createDefaultRoster(75); renderAllRosters(); save(); };
+    document.getElementById('randRosterBtn').onclick = () => {
+      for (const slot of [...OFFENSE_SLOTS, ...DEFENSE_SLOTS]) {
+        setPlayerOverall(homeRoster[slot.id], rng.int(58, 86));
+      }
+      renderAllRosters();
+      save();
+    };
+    startGameBtn.onclick = () => {
+      awayRoster = generateCpuRoster();
+      state = createGameState({ homeTeam: 'HOME', awayTeam: 'AWAY', seed: Date.now() });
+      save();
+      renderGame();
+    };
+    document.getElementById('editRosterBtn').onclick = () => {
+      gameView.classList.add('hidden');
+      setupView.classList.remove('hidden');
+      renderAllRosters();
+    };
+    document.getElementById('newGameBtn').onclick = () => {
+      awayRoster = generateCpuRoster();
+      state = createGameState({ homeTeam: 'HOME', awayTeam: 'AWAY', seed: Date.now() });
+      save();
+      renderGame();
+    };
+
+    load();
+    renderAllRosters();
+    if (state) renderGame();
+  </script>
+</body>
+</html>
