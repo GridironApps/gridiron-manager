@@ -19,7 +19,8 @@ For full Design Philosophy and Architecture details, see [README.md](README.md) 
 
 - ✅ Landing page HTML, CSS, social links, footer complete (vintage Tecmo Bowl aesthetic)
 - ✅ README.md and ROADMAP.md updated with roadmap structure
-- ⏳ MVP Feature Development — Play Simulator not yet coded
+- ✅ MVP Playable Single-Game Prototype (`play.html` + `scripts/*.js`) merged — roster builder, CPU archetypes, attribute-based simulation engine, `localStorage` persistence
+- ⏳ Polish & integration (match `play.html` to vintage theme in `styles/main.css`, expand individual attributes, CPU defensive play-calling)
 
 ---
 

@@ -113,3 +113,10 @@ solo-player-static-page-mvp/
 ## 📜 License
 
 Licensed under **GPL-3.0**. Contributions from the open-source football simulation community are welcome.
+
+
+## Running Locally (`start-server.bat`)
+
+Because `play.html` uses native ES modules (`<script type="module">`), opening it directly via `file://` will be blocked by browser security rules.
+
+On Windows, double-click **`start-server.bat`** to start Python's built-in HTTP server (`python -m http.server 8000`, falling back to `py`) and open `http://localhost:8000/play.html` in your default browser.

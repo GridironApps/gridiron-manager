@@ -7,20 +7,20 @@ Active Phase I sprint checklist. For the full multi-phase plan, see [ROADMAP.md]
 ## 📋 Milestone 1.0: Play Simulator — Task Breakdown
 
 ### Phase 1: Core Data Structures (Priority)
-- [ ] **1. Player Point Spec System** — Define position point specs (e.g., QB, RB, WR, OL, DL, LB, DB) with a fixed team point cap (e.g., 200 pts) and per-player min/max bounds.
-- [ ] **2. Playbook Definitions** — Create minimal offensive/defensive play data structures (2–3 core plays: Run, Short Pass, Deep Pass) with base success probabilities to validate the math.
-- [ ] **3. Dice-Roll Engine** — Implement weighted probability calculations driven by offensive vs. defensive player point specs.
-- [ ] **4. CPU Defense AI** — Basic AI to select a defensive play and return it for the post-play breakdown.
+- [x] **1. Player Point Spec System** — 22 starting slots (`QB, RB, WR1-3, TE, LT, LG, C, RG, RT` + `LE, DT1, DT2, RE, OLB, MLB, NB, CB1, CB2, FS, SS`) with a `1650` pt team budget (75 avg) and `40`–`99` bounds (`scripts/roster.js`).
+- [x] **2. Playbook Definitions** — Offense (`Run Inside`, `Run Outside`, `Short Pass`, `Medium Pass`, `Deep Pass`, `FG`, `Punt`) and Defense (`Cov 0 Man`, `Cov 1 Man`, `Cov 2 Man`, `Cov 2 Zone`, `Cov 3 Zone`).
+- [x] **3. Dice-Roll Engine** — Deterministic, seedable PRNG + attribute-based `line.js`, `run.js`, `pass.js`, `special-teams.js`.
+- [x] **4. CPU Offense/Defense AI** — Archetype-based CPU roster (`Physical`, `Finesse`, `Balanced`) summing to exact `1650` pts with down-and-distance offensive play calling. *(CPU defensive tendencies still random.)*
 
 ### Phase 2: UI Components (Priority)
-- [ ] **5. Roster Management Screen** — Add/remove players and adjust point specs while enforcing the team point cap and player min/max limits.
-- [ ] **6. Play Selection Interface** — Display the available offensive plays (Run, Short Pass, Deep Pass) and trigger a single-play simulation.
-- [ ] **7. Score Sheet Display** — Show play results, yards gained/lost, CPU defensive play chosen, and dice-roll breakdown.
+- [x] **5. Roster Management Screen** — Interactive sliders for all 22 starters with live budget bar, Balanced (75), and Randomize (`play.html`).
+- [x] **6. Play Selection Interface** — Offensive & defensive play-call buttons plus live 2-column lineup display (`play.html`).
+- [x] **7. Score Sheet Display** — Live scoreboard, horizontal field indicator, and play-by-play log.
 
 ### Phase 3: Integration & Polish
-- [ ] **8. `localStorage` Persistence** — Save and restore roster state between sessions using versioned keys (e.g., `gm_mvp_v1_roster`, `gm_mvp_v1_last_play`).
-- [ ] **9. Game Flow Controller** — Wire up roster, play selection, simulation engine, and score sheet into a clean single-play loop.
-- [ ] **10. Styling & UX Polish** — Match the vintage Tecmo Bowl aesthetic (`styles/main.css`) and verify desktop/mobile responsiveness with zero console errors.
+- [x] **8. `localStorage` Persistence** — Auto-saves roster, CPU archetype, and game state under `gm_mvp_v1_save`.
+- [x] **9. Game Flow Controller** — Full 4-quarter game loop (downs, first downs, TDs, XP, FGs, punts, safeties, turnovers).
+- [ ] **10. Styling & UX Polish** — Match `play.html` to the vintage Tecmo Bowl aesthetic (`styles/main.css`), link from `index.html`, and verify desktop/mobile responsiveness with zero console errors.
 
 ---
 
